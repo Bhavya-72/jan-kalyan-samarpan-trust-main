@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, HeartHandshake, Leaf, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, HeartHandshake, Leaf, ShieldCheck, Sparkles, Copy, Check, Download } from 'lucide-react'
+import donationQr from '../assets/QR.jpeg'
 import logo from '../assets/jan-kalyan-samarpan.png'
 import education from '../assets/education.png'
 import healthcare from '../assets/healthcare.jpeg'
@@ -31,6 +32,16 @@ export default function Home() {
   const galleryRail = useRef(null)
   const [galleryIndex, setGalleryIndex] = useState(0)
   const [focusIndex, setFocusIndex] = useState(0)
+  const [copied, setCopied] = useState(false)
+
+  const copyUpiId = async () => {
+    try {
+      await navigator.clipboard.writeText('9999416541m@pnb')
+      setCopied(true)
+    } catch (error) {
+      console.error('Unable to copy UPI ID:', error)
+    }
+  }
   const updateFocusIndex = (event) => {
     const { scrollLeft, clientWidth } = event.currentTarget
     setFocusIndex(Math.min(3, Math.round(scrollLeft / (clientWidth * 0.88))))
@@ -118,9 +129,110 @@ export default function Home() {
       </section>
 
       <section id="donate" className="donate-section py-20 md:py-28">
-        <div className="container-shell grid gap-12 md:grid-cols-[1fr_.85fr] md:items-center">
-          <div><p className="eyebrow">Support the mission</p><h2 className="display-title mt-4 max-w-2xl text-4xl text-navy md:text-5xl">Your generosity can become someone’s next opportunity.</h2><p className="mt-6 max-w-xl leading-8 text-muted">Every contribution helps us move closer to a kinder, healthier and more hopeful future. Whether you support education, medical care or community welfare, your care matters.</p><a href={`mailto:${trust.email}?subject=Donation enquiry`} className="mt-8 inline-flex items-center gap-3 rounded-full bg-navy px-7 py-4 text-sm font-bold text-paper transition hover:bg-blue">Donate or enquire <ArrowUpRight size={16} /></a></div>
-          <div className="rounded-[32px] border border-gold/25 bg-paper p-7 shadow-soft md:p-9"><p className="text-xs font-bold uppercase tracking-[.18em] text-gold">Donation information</p><h3 className="mt-5 font-display text-3xl text-navy">Give with confidence.</h3><p className="mt-4 text-sm leading-7 text-muted">Official donation instructions and payment details are being finalized. Please contact the trust directly before making a contribution.</p><div className="mt-7 border-t border-line pt-5"><p className="text-xs font-bold uppercase tracking-widest text-muted">Donation enquiries</p><a href={`mailto:${trust.email}`} className="mt-2 block break-all font-semibold text-navy hover:text-blue">{trust.email}</a><a href={`tel:${trust.phone}`} className="mt-3 block font-semibold text-navy hover:text-blue">{trust.phone}</a></div></div>
+        <div className="container-shell">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow">Support the mission</p>
+            <h2 className="display-title mt-4 text-4xl text-navy md:text-5xl">
+              Your generosity can become someone’s next opportunity.
+            </h2>
+            <p className="mx-auto mt-6 max-w-2xl leading-8 text-muted">
+              Every contribution, big or small, can help us work towards a better society.
+              Your support strengthens our efforts in education, healthcare, environmental
+              protection, sanitation, water conservation and assistance for people in need.
+            </p>
+          </div>
+
+          <div className="mx-auto mt-14 grid max-w-5xl items-center gap-10 rounded-[32px] border border-gold/25 bg-paper p-6 shadow-soft md:grid-cols-2 md:gap-12 md:p-10">
+            <div className="flex flex-col items-center text-center">
+              <p className="text-xs font-bold uppercase tracking-[.18em] text-gold">Scan &amp; Donate</p>
+              <h3 className="mt-3 font-display text-3xl text-navy">Make a contribution</h3>
+              <p className="mt-3 text-sm leading-7 text-muted">
+                Scan the QR code using any UPI-enabled payment application.
+              </p>
+
+              <div className="mt-7 w-full max-w-[300px] rounded-3xl border border-line bg-white p-4 shadow-sm">
+                <img
+                  src={donationQr}
+                  alt="Jan Kalyan Samarpan Trust donation UPI QR code"
+                  className="mx-auto aspect-square w-full object-contain"
+                />
+              </div>
+
+              <a
+                href={donationQr}
+                download="jan-kalyan-samarpan-donation-qr.webp"
+                className="mt-6 inline-flex w-full max-w-[300px] items-center justify-center gap-3 rounded-full bg-navy px-6 py-4 text-sm font-bold text-paper transition hover:-translate-y-1 hover:bg-blue"
+              >
+                <Download size={18} />
+                Download QR Code
+              </a>
+            </div>
+
+            <div className="flex flex-col justify-center">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[.18em] text-gold">
+                  Direct UPI Payment
+                </p>
+                <h3 className="mt-4 font-display text-3xl text-navy">
+                  Support a meaningful cause.
+                </h3>
+                <p className="mt-4 text-sm leading-8 text-muted">
+                  Your contribution can help the trust strengthen its community welfare
+                  initiatives and work towards creating better opportunities for individuals
+                  and families. Together, we can encourage education, improve access to
+                  healthcare, promote cleanliness and support sustainable community development.
+                </p>
+              </div>
+
+              <div className="mt-8 rounded-2xl border border-gold/25 bg-cream/70 p-5">
+                <p className="text-xs font-bold uppercase tracking-widest text-muted">Official UPI ID</p>
+                <p className="mt-3 break-all text-lg font-bold tracking-wide text-navy sm:text-xl">
+                  9999416541m@pnb
+                </p>
+                <button
+                  type="button"
+                  onClick={copyUpiId}
+                  className="mt-5 inline-flex w-full items-center justify-center gap-3 rounded-full border border-navy px-5 py-3 text-sm font-bold text-navy transition hover:bg-navy hover:text-paper"
+                >
+                  {copied ? (
+                    <>
+                      <Check size={17} />
+                      UPI ID Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={17} />
+                      Copy UPI ID
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="mt-6 rounded-2xl border border-gold/20 bg-paper p-5">
+                <p className="text-sm leading-7 text-muted">
+                  <strong className="text-navy">A small reminder:</strong>{' '}
+                  Please verify the recipient name displayed in your UPI application before
+                  confirming your payment. For donation-related queries, contact the trust directly.
+                </p>
+              </div>
+
+              <div className="mt-7 border-t border-line pt-5">
+                <p className="text-xs font-bold uppercase tracking-widest text-muted">Donation enquiries</p>
+                <a
+                  href={`mailto:${trust.email}`}
+                  className="mt-3 block break-all font-semibold text-navy hover:text-blue"
+                >
+                  {trust.email}
+                </a>
+                <a
+                  href={`tel:${trust.phone}`}
+                  className="mt-3 block font-semibold text-navy hover:text-blue"
+                >
+                  {trust.phone}
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
