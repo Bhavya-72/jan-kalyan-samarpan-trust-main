@@ -25,7 +25,7 @@ export default function Navbar() {
         </Link>
         <nav className="hidden items-center gap-9 lg:flex" aria-label="Main navigation">
           {links.map(link => <a key={link.to} href={link.to} className="text-sm font-semibold text-paper/80 transition-colors hover:text-paper">{link.label}</a>)}
-          <a href="#donate" className="inline-flex items-center gap-2 rounded-full bg-green px-5 py-3 text-sm font-semibold text-navy transition hover:-translate-y-0.5 hover:bg-goldLight">
+          <a href="#donate" className="inline-flex items-center gap-2 rounded-full bg-green px-5 py-3 text-sm font-semibold text-paper/80 hover:text-green-800 transition hover:-translate-y-0.5 hover:bg-goldLight">
             Support us <ArrowUpRight size={15} />
           </a>
         </nav>
@@ -36,7 +36,7 @@ export default function Navbar() {
       {open && <nav className="border-t border-paper/15 bg-green px-6 py-5 lg:hidden" aria-label="Mobile navigation">
         <div className="container-shell flex flex-col gap-5">
           {links.map(link => <a key={link.to} href={link.to} className="text-sm font-semibold text-paper/80" onClick={() => setOpen(false)}>{link.label}</a>)}
-          <a href="#donate" onClick={() => setOpen(false)} className="text-sm font-bold text-paper">Support us ↗</a>
+          <a href="#donate" onClick={() => setOpen(false)} className="text-sm font-bold text-paper hover:text-green-800">Support us ↗</a>
         </div>
       </nav>}
     </header>

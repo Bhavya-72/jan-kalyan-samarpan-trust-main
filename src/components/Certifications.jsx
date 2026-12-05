@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
   ShieldCheck,
@@ -6,61 +6,69 @@ import {
   Landmark,
   Handshake,
   Users,
-  HeartHandshake
-} from 'lucide-react'
+  HeartHandshake,
+} from "lucide-react";
+
+export const trust = {
+  email: 'jankalyansamarpantrust@gmail.com',
+  // Keep your other existing properties here
+}
 
 const certifications = [
   {
-    number: '01',
-    title: '80G Approved',
-    subtitle: 'Tax Exemption',
+    number: "01",
+    title: "80G Approved",
+    subtitle: "Tax Exemption",
     description:
-      'The trust holds approval under Section 80G of the Income Tax Act, allowing eligible donors to claim tax deductions on qualifying donations, subject to applicable conditions.',
+      "The trust holds approval under Section 80G of the Income Tax Act, allowing eligible donors to claim tax deductions on qualifying donations, subject to applicable conditions.",
     icon: ShieldCheck,
   },
   {
-    number: '02',
-    title: 'CSR Registered',
-    subtitle: 'Corporate Social Responsibility',
+    number: "02",
+    title: "CSR Registered",
+    subtitle: "Corporate Social Responsibility",
     description:
-      'Our CSR registration supports opportunities to collaborate with corporate organisations and contribute towards meaningful social welfare and development initiatives.',
+      "Our CSR registration supports opportunities to collaborate with corporate organisations and contribute towards meaningful social welfare and development initiatives.",
     icon: FileCheck,
   },
   {
-    number: '03',
-    title: 'NITI Aayog',
-    subtitle: 'Government of India',
+    number: "03",
+    title: "NITI Aayog",
+    subtitle: "Government of India",
     description:
-      'The trust is associated with the NITI Aayog NGO Darpan framework, supporting institutional recognition and engagement with relevant government initiatives.',
+      "The trust is associated with the NITI Aayog NGO Darpan framework, supporting institutional recognition and engagement with relevant government initiatives.",
     icon: Landmark,
   },
-]
+];
 
 const commitments = [
   {
     icon: Users,
-    title: 'Public Welfare',
+    title: "Public Welfare",
     description:
-      'Working towards the welfare and development of individuals and communities.',
+      "Working towards the welfare and development of individuals and communities.",
   },
   {
     icon: Handshake,
-    title: 'Government & Institutional Collaboration',
+    title: "Government & Institutional Collaboration",
     description:
-      'Supporting cooperation with relevant government bodies, institutions and organisations.',
+      "Supporting cooperation with relevant government bodies, institutions and organisations.",
   },
   {
     icon: HeartHandshake,
-    title: 'Social Development',
+    title: "Social Development",
     description:
-      'Promoting education, healthcare, environmental awareness and inclusive growth.',
+      "Promoting education, healthcare, environmental awareness and inclusive growth.",
   },
-]
+];
 
 export default function Certifications() {
   return (
     <main>
-      <section id="certifications" className="container-shell scroll-mt-24 py-20 md:py-28">
+      <section
+        id="certifications"
+        className="container-shell scroll-mt-24 py-20 md:py-28"
+      >
         <div className="mb-14 max-w-3xl">
           <p className="eyebrow">Recognition & registrations</p>
 
@@ -71,50 +79,52 @@ export default function Certifications() {
           </h2>
 
           <p className="mt-6 max-w-2xl text-base leading-8 text-muted">
-            Jan Kalyan Samarpan Trust believes in transparency,
-            accountability and working towards the betterment of society.
-            Our registrations and approvals support our commitment to
-            charitable activities and public welfare.
+            Jan Kalyan Samarpan Trust believes in transparency, accountability
+            and working towards the betterment of society. Our registrations and
+            approvals support our commitment to charitable activities and public
+            welfare.
           </p>
         </div>
 
         {/* Certification cards */}
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {certifications.map(({ number, title, subtitle, description, icon: Icon }) => (
-            <article
-              key={number}
-              className="group rounded-3xl border border-line bg-card p-7 transition duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-soft md:p-8"
-            >
-              <div className="flex items-center justify-between">
-                <div className="grid h-14 w-14 place-items-center rounded-2xl bg-goldLight/50 text-navy">
-                  <Icon size={27} strokeWidth={1.6} />
+          {certifications.map(
+            ({ number, title, subtitle, description, icon: Icon }) => (
+              <article
+                key={number}
+                className="group rounded-3xl border border-line bg-card p-7 transition duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-soft md:p-8"
+              >
+                <div className="flex items-center justify-between">
+                  <div className="grid h-14 w-14 place-items-center rounded-2xl bg-goldLight/50 text-navy">
+                    <Icon size={27} strokeWidth={1.6} />
+                  </div>
+
+                  <span className="font-display text-xl text-gold/70">
+                    {number}
+                  </span>
                 </div>
 
-                <span className="font-display text-xl text-gold/70">
-                  {number}
-                </span>
-              </div>
+                <h3 className="mt-8 font-display text-2xl text-navy">
+                  {title}
+                </h3>
 
-              <h3 className="mt-8 font-display text-2xl text-navy">
-                {title}
-              </h3>
+                <p className="mt-2 text-xs font-bold uppercase tracking-[.15em] text-gold">
+                  {subtitle}
+                </p>
 
-              <p className="mt-2 text-xs font-bold uppercase tracking-[.15em] text-gold">
-                {subtitle}
-              </p>
+                <p className="mt-5 text-sm leading-7 text-muted">
+                  {description}
+                </p>
 
-              <p className="mt-5 text-sm leading-7 text-muted">
-                {description}
-              </p>
+                <div className="mt-7 h-px w-full bg-line transition group-hover:bg-gold" />
 
-              <div className="mt-7 h-px w-full bg-line transition group-hover:bg-gold" />
-
-              <div className="mt-5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy">
-                <ShieldCheck size={16} className="text-gold" />
-                Trust credentials
-              </div>
-            </article>
-          ))}
+                <div className="mt-5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy">
+                  <ShieldCheck size={16} className="text-gold" />
+                  Trust credentials
+                </div>
+              </article>
+            ),
+          )}
         </div>
       </section>
 
@@ -130,16 +140,16 @@ export default function Certifications() {
 
             <p className="mt-6 leading-8 text-paper/70">
               We believe that lasting social change is possible through
-              collective efforts. Our trust aims to contribute towards
-              national development priorities by supporting charitable
-              initiatives and engaging with relevant government
-              institutions, organisations and communities.
+              collective efforts. Our trust aims to contribute towards national
+              development priorities by supporting charitable initiatives and
+              engaging with relevant government institutions, organisations and
+              communities.
             </p>
 
             <p className="mt-5 leading-8 text-paper/70">
-              From education and healthcare to environmental protection
-              and community welfare, our purpose is to help create a
-              more inclusive and empowered society.
+              From education and healthcare to environmental protection and
+              community welfare, our purpose is to help create a more inclusive
+              and empowered society.
             </p>
 
             <Link
@@ -161,8 +171,8 @@ export default function Certifications() {
             </h3>
 
             <p className="mt-6 text-sm leading-8 text-paper/65">
-              Service with values. Dedication towards building a better
-              society. Together, we can make a meaningful difference.
+              Service with values. Dedication towards building a better society.
+              Together, we can make a meaningful difference.
             </p>
 
             <div className="mt-8 border-t border-white/15 pt-6">
@@ -187,8 +197,8 @@ export default function Certifications() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-xl leading-7 text-muted">
-            Our real commitment lies in creating opportunities and
-            contributing towards the betterment of society.
+            Our real commitment lies in creating opportunities and contributing
+            towards the betterment of society.
           </p>
         </div>
 
@@ -202,13 +212,9 @@ export default function Certifications() {
                 <Icon size={24} />
               </div>
 
-              <h3 className="mt-6 font-display text-xl text-navy">
-                {title}
-              </h3>
+              <h3 className="mt-6 font-display text-xl text-navy">{title}</h3>
 
-              <p className="mt-3 text-sm leading-7 text-muted">
-                {description}
-              </p>
+              <p className="mt-3 text-sm leading-7 text-muted">{description}</p>
             </article>
           ))}
         </div>
@@ -229,15 +235,23 @@ export default function Certifications() {
             </h2>
 
             <p className="mx-auto mt-5 max-w-xl leading-8 text-muted">
-              Join Jan Kalyan Samarpan Trust and become a part of our
-              mission to support communities, promote social welfare
-              and build a better future.
+              Join Jan Kalyan Samarpan Trust and become a part of our mission to
+              support communities, promote social welfare and build a better
+              future.
             </p>
 
             <a
-              href="YOUR_MEMBERSHIP_LINK_HERE"
-              target="_blank"
-              rel="noopener noreferrer"
+              href={
+                trust.email
+                  ? `mailto:${trust.email}?subject=${encodeURIComponent("Membership Application – Jan Kalyan Samarpan Trust")}`
+                  : "#"
+              }
+              onClick={(e) => {
+                if (!trust.email) {
+                  e.preventDefault();
+                  alert("The trust email address has not been configured yet.");
+                }
+              }}
               className="mt-8 inline-flex items-center gap-3 rounded-full bg-navy px-8 py-4 text-sm font-bold text-paper transition hover:bg-blue"
             >
               Apply for Membership
@@ -247,5 +261,5 @@ export default function Certifications() {
         </div>
       </section>
     </main>
-  )
+  );
 }
